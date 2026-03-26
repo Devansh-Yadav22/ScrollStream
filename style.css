@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+  }
+
+:root {
+--bg1: #0f0f1a;
+--bg2: #050510;
+--cardShadow: rgba(0, 0, 0, 0.6);
+--text: #fff;
+--textShadow: rgba(0, 0, 0, 0.8);
+}
+
+body.light {
+--bg1: #f2f2ff;
+--bg2: #dfe3ff;
+--cardShadow: rgba(0, 0, 0, 0.25);
+--text: #111;
+--textShadow: rgba(255, 255, 255, 0.9);
+}
+
+body {
+margin: 0;
+font-family: Poppins, sans-serif;
+background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+color: var(--text);
+transition: 0.4s;
+}
+
+header {
+position: sticky;
+top: 0;
+z-index: 10;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 20px;
+backdrop-filter: blur(10px);
+background: rgba(0, 0, 0, 0.4);
+}
+
+body.light header {
+background: rgba(255, 255, 255, 0.6);
+}
+
+#toggle {
+cursor: pointer;
+font-size: 20px;
+}
+
+#container {
+max-width: 720px;
+margin: auto;
+padding: 20px 15px;
+}
+
+.card {
+position: relative;
+height: 340px;
+border-radius: 22px;
+overflow: hidden;
+margin-bottom: 25px;
+box-shadow: 0 15px 30px var(--cardShadow);
+animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.card img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+filter: brightness(65%);
+}
+
+.overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+to top,
+rgba(0, 0, 0, 0.7),
+rgba(0, 0, 0, 0.25)
+);
+}
+
+.content-text {
+position: absolute;
+inset: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+padding: 30px;
+font-size: 20px;
+line-height: 1.6;
+text-shadow: 0 2px 12px var(--textShadow);
+}
+
+.actions {
+position: absolute;
+bottom: 12px;
+width: 100%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+font-size: 20px;
+}
+
+.btn {
+cursor: pointer;
+user-select: none;
+transition: 0.2s;
+}
+
+.btn:hover {
+transform: scale(1.25);
+}
+
+.liked {
+color: #ff4d6d;
+}
+
+.toast {
+position: fixed;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%);
+background: #000;
+color: white;
+padding: 8px 15px;
+border-radius: 20px;
+opacity: 0;
+pointer-events: none;
+transition: 0.4s;
+}
+
+.toast.show {
+opacity: 1;
+}
+
+#loader {
+text-align: center;
+padding: 15px;
+opacity: 0.7;
+}
+
+.title {
+font-weight: 600;
+}
